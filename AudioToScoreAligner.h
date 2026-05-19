@@ -38,6 +38,7 @@ public:
     typedef std::vector<int> AlignmentResults;
 
     bool loadAScore(std::string scoreName, int blockSize);
+    bool loadAScoreFromPath(std::string soloFilePath, std::string meterFilePath, int blockSize);
     void supplyFeature(DataSpectrum s);
     AlignmentResults align();
     float getSampleRate() const;

@@ -1,0 +1,38 @@
+##  Makefile for CLI tool - align-to-json
+##  Builds the command-line tool for audio-to-score alignment with JSON output
+
+CXX := g++
+CXXFLAGS := -Wall -Wextra -O2 -fPIC -std=c++17
+INCLUDES := -I. -I../vamp-plugin-sdk
+LIBS := -lsndfile -lfftw3 -lm
+
+# Source files for the CLI tool
+CLI_SOURCES := align-to-json.cpp Score.cpp AudioToScoreAligner.cpp Templates.cpp SimpleHMM.cpp Paths.cpp
+CLI_HEADERS := Score.h AudioToScoreAligner.h Templates.h SimpleHMM.h Paths.h
+
+# Vamp SDK (if needed for compilation)
+VAMPSDK_DIR := ../vamp-plugin-sdk
+VAMPSDK_LIB := $(VAMPSDK_DIR)/libvamp-sdk.a
+
+# Output binary
+CLI_BINARY := align-to-json
+
+# Object files
+CLI_OBJECTS := $(CLI_SOURCES:.cpp=.o)
+
+all: $(CLI_BINARY)
+
+$(CLI_BINARY): $(CLI_OBJECTS)
+	$(CXX) -o $@ $^ $(LIBS)
+	@echo "Built: $@"
+
+%.o: %.cpp $(CLI_HEADERS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
+
+clean:
+	rm -f $(CLI_OBJECTS)
+
+distclean: clean
+	rm -f $(CLI_BINARY)
+
+.PHONY: all clean distclean

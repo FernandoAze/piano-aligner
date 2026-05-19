@@ -52,6 +52,22 @@ bool AudioToScoreAligner::loadAScore(string scoreName, int blockSize)
     return success;
 }
 
+bool AudioToScoreAligner::loadAScoreFromPath(string soloFilePath, string meterFilePath, int blockSize)
+{
+    cerr << "In loadAScoreFromPath: solo=" << soloFilePath << ", meter=" << meterFilePath << '\n';
+    
+    bool success = m_score.initialize(soloFilePath);
+    if (success)    success = m_score.readMeter(meterFilePath);
+    
+    if (success) {
+        NoteTemplates t =
+            CreateNoteTemplates::getNoteTemplates(m_inputSampleRate, blockSize);
+        m_score.setEventTemplates(t);
+    }
+    
+    return success;
+}
+
 void AudioToScoreAligner::supplyFeature(DataSpectrum s)
 {
     m_dataFeatures.push_back(s);
